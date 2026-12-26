@@ -26,7 +26,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Oracle SQL İnceleme ve Format Agent'ları", lifespan=lifespan)
+app = FastAPI(title="SQLynx", lifespan=lifespan)
 
 
 class SqlIn(BaseModel):

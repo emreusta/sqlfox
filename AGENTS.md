@@ -4,7 +4,7 @@ Bu dosya, projede çalışan kodlama agent'ları içindir.
 
 ## Proje
 
-Oracle SQL'i inceleyen ve formatlayan iki agent'lı bir web uygulaması. AI-Powered programının (For Engineers) bitirme projesidir; teslim tarihi 28 Aralık 2026.
+SQLynx, Oracle SQL'i inceleyen ve formatlayan iki agent'lı bir web uygulaması. AI-Powered programının (For Engineers) bitirme projesidir; teslim tarihi 28 Aralık 2026.
 
 - Amaç, kapsam ve hedefler: `INTENT.md`
 - Mimari, plan, kriter takibi ve günlük: `PROGRESS.md`

@@ -6,7 +6,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--zemin);color:var(--murekkep);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;background:var(--panel);border-bottom:1px solid var(--cizgi)}
-h1{font-size:17px;margin:0;font-weight:650}h1 span{color:var(--soluk);font-weight:400}
+h1{font-size:17px;margin:0;font-weight:650;display:flex;align-items:center;gap:8px}h1 span{color:var(--soluk);font-weight:400}
 h2{font-size:15px;margin:0;font-weight:650}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 button,select,input,textarea{font:inherit;color:inherit}

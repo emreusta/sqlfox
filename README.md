@@ -1,4 +1,8 @@
-# Oracle SQL İnceleme ve Format Agent'ları
+<img src="app/static/logo.svg" alt="SQLynx vaşak logosu" width="96">
+
+# SQLynx
+
+**Oracle SQL inceleme ve format agent'ları**
 
 Oracle SQL'deki hataları erken bulmak ve ekipte ortak bir yazım biçimi sağlamak için iki yapay zekâ agent'ı içeren bir web uygulaması. Neden ve kimin için geliştirildiği [INTENT.md](INTENT.md) dosyasındadır.
 
