@@ -26,7 +26,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="SQLynx", lifespan=lifespan)
+app = FastAPI(title="SQLFox", lifespan=lifespan)
 
 
 class SqlIn(BaseModel):

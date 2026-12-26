@@ -1,4 +1,4 @@
-# INTENT: SQLynx, Oracle SQL inceleme ve format agent'ları
+# INTENT: SQLFox, Oracle SQL inceleme ve format agent'ları
 
 > **Durum: ONAYLANDI (26 Aralık 2026).**
 > **[Yanıt]** proje sahibinin verdiği yanıtlardır. **[Öneri]** agent'ın önerisidir; proje sahibi 26 Aralık 2026'da tamamını onayladı.

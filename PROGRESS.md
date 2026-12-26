@@ -1,4 +1,4 @@
-# PROGRESS: SQLynx planı ve geliştirme günlüğü
+# PROGRESS: SQLFox planı ve geliştirme günlüğü
 
 **Teslim:** 28 Aralık 2026 · **Program:** For Engineers (AI-Powered Engineer)
 **Şu anki aşama:** INTENT.md, kurallar ve bu plan 26 Aralık 2026'da onaylandı. Uygulama, ölçüm ve video tamamlandı, GitHub deposu açıldı; form teslimi kaldı.
@@ -73,7 +73,7 @@ Web arayüzü ──> FastAPI ──> Akış (sıradan kod)
 | 3 | Üç alan, biri derinlemesine; README'de yerleri yazılı | Tamam | README "Kullanılan kurs konuları"; derin konu `eval/` |
 | 4 | Yayında ya da tek komutla başlıyor; yapay zekâ videosu (müzik, altyazı, geçiş) | Tamam | `python start.py` temiz kopyada denendi; `demo/demo.mp4` |
 | 5 | Ölçülmüş sonuç | Tamam | README "Ölçülen sonuçlar", `eval/results/ozet.json` |
-| 6 | Herkese açık GitHub deposu ve dört dosya | Tamam | https://github.com/emreusta/sqlynx |
+| 6 | Herkese açık GitHub deposu ve dört dosya | Tamam | https://github.com/emreusta/sqlfox |
 | 7 | Şirket verisi, parola ve anahtar yok | Tamam | Commit öncesi tarandı: ad, şirket, anahtar yok; `.env` ve veritabanları `.gitignore` içinde |
 
 ## Riskler
@@ -103,6 +103,7 @@ Web arayüzü ──> FastAPI ──> Akış (sıradan kod)
 | 26.12.2026 | Docker yerine `python start.py` | Diskte 15 GB boş yer vardı; Ollama imajı ve modeller birlikte sığmayabilirdi | Agent |
 | 26.12.2026 | P01 ve P05 kararı agent'tan koda taşındı | İkisi de sorgu metninden kesin bilinebiliyor; model burada hata yaptı | Agent |
 | 26.12.2026 | Projenin adı SQLynx, logosu vaşak | SQL ve lynx (vaşak) | Proje sahibi |
+| 26.12.2026 | Ad SQLFox, logo tilki olarak değişti | SQLynx adında bir ürün zaten var | Proje sahibi |
 
 ## Geliştirme günlüğü
 

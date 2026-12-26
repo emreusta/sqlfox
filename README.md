@@ -1,6 +1,6 @@
-<img src="app/static/logo.svg" alt="SQLynx vaşak logosu" width="96">
+<img src="app/static/logo.svg" alt="SQLFox tilki logosu" width="96">
 
-# SQLynx
+# SQLFox
 
 **Oracle SQL inceleme ve format agent'ları**
 
