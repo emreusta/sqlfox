@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SQL İnceleme ve Format demo</title>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0c2625}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0c2625;color:#eef5f3;font-family:"Segoe UI",sans-serif}
+.clip{position:absolute;inset:0}
+.yazi{display:flex;flex-direction:column;justify-content:center;padding:0 170px;gap:34px}
+.yazi h1{font-size:104px;line-height:1.08;font-weight:650;letter-spacing:-2px}
+.yazi p{font-size:42px;line-height:1.4;color:#a9c9c4;max-width:1400px}
+.yazi code{font:600 58px Consolas,monospace;color:#7ddad3}
+.cerceve{position:absolute;left:160px;top:40px;width:1600px;height:900px;border-radius:14px;overflow:hidden;background:#fff}
+.cerceve img{width:1600px;height:900px;display:block;transform-origin:0 0}
+.alt{position:absolute;left:0;right:0;bottom:0;height:118px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:500;text-align:center;padding:0 120px;color:#fff}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+  <section id="s0" class="clip yazi" data-start="0" data-duration="6.6" data-track-index="0">
+    <h1>Oracle SQL için iki agent</h1>
+    <p>Hatalar geç bulunuyor, herkes farklı yazıyor.<br>Biri SQL'i inceliyor, diğeri ortak biçime getiriyor.</p>
+  </section>
+  <section id="s1" class="clip" data-start="6" data-duration="6.6" data-track-index="1"><div class="cerceve"><img src="assets/1-girdi.png" alt=""></div><div class="alt">SQL yapıştırılır</div></section>
+  <section id="s2" class="clip" data-start="12" data-duration="8.6" data-track-index="0"><div class="cerceve"><img src="assets/2-format.png" alt=""></div><div class="alt">Ekip biçimine getirilir, anlamın değişmediği kodla kontrol edilir</div></section>
+  <section id="s3" class="clip" data-start="20" data-duration="10.6" data-track-index="1"><div class="cerceve"><img src="assets/3-bulgu.png" alt=""></div><div class="alt">Agent her adayı değerlendirir ve gerekçesini yazar</div></section>
+  <section id="s4" class="clip" data-start="30" data-duration="7.6" data-track-index="0"><div class="cerceve"><img src="assets/4-kurallar.png" alt=""></div><div class="alt">Harf, girinti ve WHERE 1=1 tek tıkla değişir</div></section>
+  <section id="s5" class="clip" data-start="37" data-duration="8.6" data-track-index="1"><div class="cerceve"><img src="assets/5-yorum.png" alt=""></div><div class="alt">Kural yazarak da değişir; kaydetmeden önce sonucu görünür</div></section>
+  <section id="s6" class="clip" data-start="45" data-duration="6.6" data-track-index="0"><div class="cerceve"><img src="assets/6-olcum.png" alt=""></div><div class="alt">Sonuçlar puanlı test sorgularıyla ölçülür</div></section>
+  <section id="s7" class="clip" data-start="51" data-duration="4.6" data-track-index="1"><div class="cerceve"><img src="assets/7-izler.png" alt=""></div><div class="alt">Her model isteği ve hook izlenir</div></section>
+  <section id="s8" class="clip yazi" data-start="55" data-duration="5" data-track-index="0">
+    <h1>Tek komutla başlar</h1><code>python start.py</code><p>Yerel modelle çalışır, SQL bilgisayardan çıkmaz.</p>
+  </section>
+  <audio id="muzik" src="assets/muzik.wav" data-start="0" data-duration="60" data-volume="0.7" data-fade-out="2.5" data-track-index="3"></audio>
+</div>
+<script>
+const tl = gsap.timeline({paused: true});
+const S = [[0, 6.6], [6, 6.6], [12, 8.6], [20, 10.6], [30, 7.6], [37, 8.6], [45, 6.6], [51, 4.6], [55, 5]];
+S.forEach(([t, d], i) => {
+  if (i) tl.fromTo(`#s${i}`, {opacity: 0, x: 90}, {opacity: 1, x: 0, duration: 0.6, ease: "power2.out"}, t);
+  if (i < S.length - 1) tl.to(`#s${i}`, {opacity: 0, x: -90, duration: 0.6, ease: "power2.in"}, t + d - 0.6);
+});
+// Altyazılar geçişte üst üste binmesin: eskisi hızla söner, yenisi sonra gelir.
+S.forEach(([t, d], i) => { if (i && i < S.length - 1) tl.fromTo(`#s${i} .alt`, {opacity: 0}, {opacity: 1, duration: 0.25}, t + 0.35).to(`#s${i} .alt`, {opacity: 0, duration: 0.2}, t + d - 0.6); });
+tl.from("#s0 h1", {y: 40, opacity: 0, duration: 0.8, ease: "power3.out"}, 0.2).from("#s0 p", {y: 30, opacity: 0, duration: 0.8, ease: "power3.out"}, 0.8);
+// Yakınlaştırma: [sahne, ölçek, sol, üst, başlangıç]
+[["#s1", 1.55, 0, 60, 7.5], ["#s2", 1.6, 640, 60, 13.5], ["#s3", 1.25, 0, 0, 21.8], ["#s4", 1.45, 0, 60, 31.6], ["#s5", 1.35, 70, 120, 38.8]]
+  .forEach(([s, k, x, y, t]) => tl.to(`${s} img`, {scale: k, x: -x * k / 1.6 * 1.0, y: -y * k, duration: 1.4, ease: "power2.inOut"}, t));
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script>
+</body>
+</html>

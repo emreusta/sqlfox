@@ -1,0 +1,16 @@
+{
+  "musteri": {"aciklama": "Müşteri ana tablosu", "kolonlar": {
+    "musteri_no": "NUMBER NOT NULL PK", "musteri_adi": "VARCHAR2 NOT NULL", "vergi_no": "VARCHAR2 NULL", "sehir": "VARCHAR2 NULL",
+    "segment": "VARCHAR2 NULL", "aktif": "NUMBER NOT NULL", "kayit_tarihi": "DATE NOT NULL", "temsilci_no": "NUMBER NULL"}},
+  "siparis": {"aciklama": "Sipariş başlıkları; bir müşterinin çok siparişi olur", "kolonlar": {
+    "siparis_no": "NUMBER NOT NULL PK", "musteri_no": "NUMBER NULL", "siparis_tarihi": "DATE NOT NULL", "durum": "VARCHAR2 NOT NULL",
+    "tutar": "NUMBER NOT NULL", "kampanya_no": "NUMBER NULL", "kargo_kodu": "VARCHAR2 NULL"}},
+  "siparis_kalem": {"aciklama": "Sipariş satırları; bir siparişin çok kalemi olur", "kolonlar": {
+    "kalem_no": "NUMBER NOT NULL PK", "siparis_no": "NUMBER NOT NULL", "urun_no": "NUMBER NOT NULL", "miktar": "NUMBER NOT NULL", "birim_fiyat": "NUMBER NOT NULL"}},
+  "urun": {"aciklama": "Ürünler", "kolonlar": {
+    "urun_no": "NUMBER NOT NULL PK", "urun_kodu": "VARCHAR2 NOT NULL", "urun_adi": "VARCHAR2 NOT NULL", "kategori_no": "NUMBER NULL", "satista": "NUMBER NOT NULL"}},
+  "personel": {"aciklama": "Çalışanlar", "kolonlar": {
+    "personel_no": "NUMBER NOT NULL PK", "ad_soyad": "VARCHAR2 NOT NULL", "birim_no": "NUMBER NULL", "yonetici_no": "NUMBER NULL", "maas": "NUMBER NOT NULL", "cikis_tarihi": "DATE NULL"}},
+  "birim": {"aciklama": "Organizasyon birimleri", "kolonlar": {
+    "birim_no": "NUMBER NOT NULL PK", "birim_adi": "VARCHAR2 NOT NULL", "ust_birim_no": "NUMBER NULL"}}
+}

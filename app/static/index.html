@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL İnceleme ve Format</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230b5d5b'/><path d='M4 5h8M6 8h6M6 11h4' stroke='white' stroke-width='1.6'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>SQL İnceleme ve Format <span>Oracle</span></h1>
+  <nav role="tablist">
+    <button role="tab" data-page="incele" aria-selected="true">İncele</button>
+    <button role="tab" data-page="kurallar" aria-selected="false">Format kuralları</button>
+    <button role="tab" data-page="olcum" aria-selected="false">Ölçüm</button>
+    <button role="tab" data-page="izler" aria-selected="false">İzler</button>
+  </nav>
+  <div id="durum" class="durum" role="status"></div>
+</header>
+
+<main>
+<section id="incele">
+  <div class="ikili">
+    <div class="panel">
+      <div class="baslik"><h2>SQL</h2>
+        <select id="ornekler" aria-label="Örnek sorgu"><option value="">Örnek seç</option></select></div>
+      <div class="editor"><pre id="satirlar" aria-hidden="true">1</pre>
+        <textarea id="sql" spellcheck="false" wrap="off" aria-label="SQL metni" placeholder="Oracle SQL'i buraya yapıştırın"></textarea></div>
+      <div class="dugmeler"><button id="calistir" class="ana">İncele ve formatla</button><button id="yalnizFormat">Yalnızca formatla</button></div>
+    </div>
+    <div class="panel">
+      <div class="baslik"><h2>Formatlanmış</h2><button id="kopyala" hidden>Kopyala</button></div>
+      <pre id="sonuc" class="kod bos" tabindex="0">Sonuç burada görünür.</pre>
+      <p id="anlam" class="anlam" role="status"></p>
+    </div>
+  </div>
+  <div id="bulguAlani" hidden>
+    <div class="baslik"><h2 id="bulguBaslik">Bulgular</h2><p id="agentDurum" role="status"></p></div>
+    <ol id="bulgular"></ol>
+    <details id="elenenler" hidden><summary></summary><ol></ol></details>
+  </div>
+</section>
+
+<section id="kurallar" hidden>
+  <div class="ikili">
+    <div>
+      <div class="panel">
+        <h2>Hızlı ayarlar</h2>
+        <div id="hizli"></div>
+      </div>
+      <div class="panel">
+        <h2>Kurallar</h2>
+        <p class="ipucu">Bir kuralı değiştirmek için metnini yazın. Kaydetmeden önce nasıl anlaşıldığı gösterilir.</p>
+        <ul id="kuralListe"></ul>
+      </div>
+    </div>
+    <div class="yapiskan">
+      <div class="panel">
+        <h2>Örnek çıktı</h2>
+        <pre id="ornek" class="kod"></pre>
+        <div id="taslak" class="taslak" hidden><p></p><div class="dugmeler"><button id="kaydet" class="ana">Kaydet</button><button id="vazgec">Vazgeç</button></div></div>
+        <button id="varsayilan">Varsayılana dön</button>
+      </div>
+      <div class="panel"><h2>Değişiklik geçmişi</h2><ul id="gecmis" class="gecmis"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="olcum" hidden><div id="olcumIcerik"></div></section>
+<section id="izler" hidden><div id="izIcerik"></div></section>
+</main>
+<div id="bildirim" role="alert" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

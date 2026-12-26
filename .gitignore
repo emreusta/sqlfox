@@ -1,0 +1,34 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Program rehberi (projeye ait değil)
+PROJE-TR.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Video demo araçları ve ara dosyaları
+node_modules/
+demo/renders/
+demo/.hyperframes/
+demo/assets/*.wav
+
+# Yerel veri ve kayıtlar
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Editör, işletim sistemi ve kişisel agent ayarları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

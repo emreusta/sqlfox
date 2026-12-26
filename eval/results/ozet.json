@@ -1,0 +1,2347 @@
+{
+ "ollama:qwen3.5:4b": {
+  "test1": {
+   "format": {
+    "cikti": 168,
+    "anlam_koruma": 1.0,
+    "kararlilik": 1.0,
+    "format_uyumu": 1.0,
+    "zaman": "2026-12-26T19:16:29"
+   },
+   "kod": {
+    "sorgu": 26,
+    "dogru": 19,
+    "fazla": 4,
+    "eksik": 0,
+    "yakalama": 1.0,
+    "isabet": 0.826,
+    "tam_dogru_sorgu": 22,
+    "ortanca_sure": 0,
+    "model_cagrilan": 0,
+    "hata": 0,
+    "detay": [
+     {
+      "id": "S17",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad, bir.birim_adi FROM personel per LEFT JOIN birim bir ON bir.birim_no = per.birim_no WHERE bir.birim_adi <> 'IK'"
+     },
+     {
+      "id": "S18",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT bir.birim_adi FROM birim bir WHERE bir.birim_no NOT IN (SELECT per.birim_no FROM personel per WHERE per.maas > 50000)"
+     },
+     {
+      "id": "S19",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "WITH dolu AS (SELECT per.birim_no FROM personel per WHERE per.birim_no IS NOT NULL) SELECT bir.birim_adi FROM birim bir WHERE bir.birim_no NOT IN (SELECT dol.birim_no FROM dolu dol)"
+     },
+     {
+      "id": "S20",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi FROM urun urn WHERE urn.urun_no NOT IN (SELECT kal.urun_no FROM siparis_kalem kal)"
+     },
+     {
+      "id": "S21",
+      "bolum": "test",
+      "beklenen": [
+       "P05"
+      ],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi, (SELECT COUNT(*) FROM siparis_kalem kal WHERE kal.urun_no = urn.urun_no) AS satis FROM urun urn WHERE urn.satista = 1"
+     },
+     {
+      "id": "S22",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, (SELECT MAX(son.siparis_tarihi) FROM siparis son) AS son_tarih FROM siparis sip"
+     },
+     {
+      "id": "S23",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NULL UNION SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NOT NULL"
+     },
+     {
+      "id": "S24",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT 1 AS sira, sip.siparis_no FROM siparis sip WHERE sip.durum = 'ACIK' UNION SELECT 2 AS sira, sip.siparis_no FROM siparis sip WHERE sip.durum = 'KAPALI'"
+     },
+     {
+      "id": "S25",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_no FROM musteri mus WHERE mus.sehir = 'IZMIR' UNION SELECT sip.musteri_no FROM siparis sip WHERE sip.tutar > 5000"
+     },
+     {
+      "id": "S26",
+      "bolum": "test",
+      "beklenen": [
+       "D11"
+      ],
+      "bulunan": [
+       "D11"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT urn.urun_adi FROM urun urn JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no"
+     },
+     {
+      "id": "S27",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT mus.sehir FROM musteri mus"
+     },
+     {
+      "id": "S28",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "P01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE UPPER(per.ad_soyad) = 'AYLA DENIZ'"
+     },
+     {
+      "id": "S29",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE sip.siparis_tarihi >= TRUNC(SYSDATE) - 7"
+     },
+     {
+      "id": "S30",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "P01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE TO_CHAR(sip.siparis_tarihi, 'YYYY') = '2025'"
+     },
+     {
+      "id": "S31",
+      "bolum": "test",
+      "beklenen": [
+       "D02",
+       "D09"
+      ],
+      "bulunan": [
+       "D02",
+       "D09"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE mus.sehir = '' OR mus.sehir <> NULL"
+     },
+     {
+      "id": "S32",
+      "bolum": "test",
+      "beklenen": [
+       "D05"
+      ],
+      "bulunan": [
+       "D05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "UPDATE personel SET maas = maas * 1.1"
+     },
+     {
+      "id": "S33",
+      "bolum": "test",
+      "beklenen": [
+       "D06"
+      ],
+      "bulunan": [
+       "D06"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.birim_no = 10 OR per.birim_no = 20 AND per.maas > 40000"
+     },
+     {
+      "id": "S34",
+      "bolum": "test",
+      "beklenen": [
+       "D08"
+      ],
+      "bulunan": [
+       "D08"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE sip.siparis_tarihi BETWEEN '01.01.2026' AND '31.01.2026'"
+     },
+     {
+      "id": "S35",
+      "bolum": "test",
+      "beklenen": [
+       "D10"
+      ],
+      "bulunan": [
+       "D10"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "INSERT INTO urun VALUES (1, 'K1', 'Kalem', NULL, 1)"
+     },
+     {
+      "id": "S36",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "INSERT INTO urun (urun_no, urun_kodu, urun_adi, satista) VALUES (1, 'K1', 'Kalem', 1)"
+     },
+     {
+      "id": "S37",
+      "bolum": "test",
+      "beklenen": [
+       "N03",
+       "S02"
+      ],
+      "bulunan": [
+       "N03",
+       "S02"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi, COUNT(*) FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no GROUP BY mus.musteri_adi ORDER BY 2 DESC"
+     },
+     {
+      "id": "S38",
+      "bolum": "test",
+      "beklenen": [
+       "N02",
+       "P03"
+      ],
+      "bulunan": [
+       "N02",
+       "P03"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT musteri_adi, sip.tutar FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no WHERE musteri_adi LIKE '%YAPI'"
+     },
+     {
+      "id": "S39",
+      "bolum": "test",
+      "beklenen": [
+       "D01"
+      ],
+      "bulunan": [
+       "D01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, kal.miktar FROM siparis sip JOIN siparis_kalem kal ON kal.siparis_no = kal.siparis_no"
+     },
+     {
+      "id": "S40",
+      "bolum": "test",
+      "beklenen": [
+       "S01"
+      ],
+      "bulunan": [
+       "S01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi, sip.tutar FROM musteri mus, siparis sip WHERE mus.musteri_no = sip.musteri_no(+)"
+     },
+     {
+      "id": "S41",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "MERGE INTO urun hed USING (SELECT kal.urun_no FROM siparis_kalem kal GROUP BY kal.urun_no) kay ON (hed.urun_no = kay.urun_no) WHEN MATCHED THEN UPDATE SET hed.satista = 1"
+     },
+     {
+      "id": "S42",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi, SUM(kal.miktar * kal.birim_fiyat) AS ciro FROM urun urn JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no GROUP BY urn.urun_adi HAVING SUM(kal.miktar) > 10 ORDER BY ciro DESC FETCH FIRST 5 ROWS ONLY"
+     }
+    ],
+    "zaman": "2026-12-26T19:16:29"
+   },
+   "agent": {
+    "sorgu": 26,
+    "dogru": 17,
+    "fazla": 3,
+    "eksik": 2,
+    "yakalama": 0.895,
+    "isabet": 0.85,
+    "tam_dogru_sorgu": 21,
+    "ortanca_sure": 25.2,
+    "model_cagrilan": 11,
+    "hata": 0,
+    "detay": [
+     {
+      "id": "S17",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 25.4,
+      "sql": "SELECT per.ad_soyad, bir.birim_adi FROM personel per LEFT JOIN birim bir ON bir.birim_no = per.birim_no WHERE bir.birim_adi <> 'IK'"
+     },
+     {
+      "id": "S18",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 28.9,
+      "sql": "SELECT bir.birim_adi FROM birim bir WHERE bir.birim_no NOT IN (SELECT per.birim_no FROM personel per WHERE per.maas > 50000)"
+     },
+     {
+      "id": "S19",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 25.2,
+      "sql": "WITH dolu AS (SELECT per.birim_no FROM personel per WHERE per.birim_no IS NOT NULL) SELECT bir.birim_adi FROM birim bir WHERE bir.birim_no NOT IN (SELECT dol.birim_no FROM dolu dol)"
+     },
+     {
+      "id": "S20",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi FROM urun urn WHERE urn.urun_no NOT IN (SELECT kal.urun_no FROM siparis_kalem kal)"
+     },
+     {
+      "id": "S21",
+      "bolum": "test",
+      "beklenen": [
+       "P05"
+      ],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 26.9,
+      "sql": "SELECT urn.urun_adi, (SELECT COUNT(*) FROM siparis_kalem kal WHERE kal.urun_no = urn.urun_no) AS satis FROM urun urn WHERE urn.satista = 1"
+     },
+     {
+      "id": "S22",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 25.1,
+      "sql": "SELECT sip.siparis_no, (SELECT MAX(son.siparis_tarihi) FROM siparis son) AS son_tarih FROM siparis sip"
+     },
+     {
+      "id": "S23",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 21.9,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NULL UNION SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NOT NULL"
+     },
+     {
+      "id": "S24",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 23.4,
+      "sql": "SELECT 1 AS sira, sip.siparis_no FROM siparis sip WHERE sip.durum = 'ACIK' UNION SELECT 2 AS sira, sip.siparis_no FROM siparis sip WHERE sip.durum = 'KAPALI'"
+     },
+     {
+      "id": "S25",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 26.5,
+      "sql": "SELECT mus.musteri_no FROM musteri mus WHERE mus.sehir = 'IZMIR' UNION SELECT sip.musteri_no FROM siparis sip WHERE sip.tutar > 5000"
+     },
+     {
+      "id": "S26",
+      "bolum": "test",
+      "beklenen": [
+       "D11"
+      ],
+      "bulunan": [
+       "D11"
+      ],
+      "hata": "",
+      "sure": 28.4,
+      "sql": "SELECT DISTINCT urn.urun_adi FROM urun urn JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no"
+     },
+     {
+      "id": "S27",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT mus.sehir FROM musteri mus"
+     },
+     {
+      "id": "S28",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 21.6,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE UPPER(per.ad_soyad) = 'AYLA DENIZ'"
+     },
+     {
+      "id": "S29",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE sip.siparis_tarihi >= TRUNC(SYSDATE) - 7"
+     },
+     {
+      "id": "S30",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "P01"
+      ],
+      "hata": "",
+      "sure": 21.1,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE TO_CHAR(sip.siparis_tarihi, 'YYYY') = '2025'"
+     },
+     {
+      "id": "S31",
+      "bolum": "test",
+      "beklenen": [
+       "D02",
+       "D09"
+      ],
+      "bulunan": [
+       "D02",
+       "D09"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE mus.sehir = '' OR mus.sehir <> NULL"
+     },
+     {
+      "id": "S32",
+      "bolum": "test",
+      "beklenen": [
+       "D05"
+      ],
+      "bulunan": [
+       "D05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "UPDATE personel SET maas = maas * 1.1"
+     },
+     {
+      "id": "S33",
+      "bolum": "test",
+      "beklenen": [
+       "D06"
+      ],
+      "bulunan": [
+       "D06"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.birim_no = 10 OR per.birim_no = 20 AND per.maas > 40000"
+     },
+     {
+      "id": "S34",
+      "bolum": "test",
+      "beklenen": [
+       "D08"
+      ],
+      "bulunan": [
+       "D08"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE sip.siparis_tarihi BETWEEN '01.01.2026' AND '31.01.2026'"
+     },
+     {
+      "id": "S35",
+      "bolum": "test",
+      "beklenen": [
+       "D10"
+      ],
+      "bulunan": [
+       "D10"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "INSERT INTO urun VALUES (1, 'K1', 'Kalem', NULL, 1)"
+     },
+     {
+      "id": "S36",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "INSERT INTO urun (urun_no, urun_kodu, urun_adi, satista) VALUES (1, 'K1', 'Kalem', 1)"
+     },
+     {
+      "id": "S37",
+      "bolum": "test",
+      "beklenen": [
+       "N03",
+       "S02"
+      ],
+      "bulunan": [
+       "N03",
+       "S02"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi, COUNT(*) FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no GROUP BY mus.musteri_adi ORDER BY 2 DESC"
+     },
+     {
+      "id": "S38",
+      "bolum": "test",
+      "beklenen": [
+       "N02",
+       "P03"
+      ],
+      "bulunan": [
+       "N02",
+       "P03"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT musteri_adi, sip.tutar FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no WHERE musteri_adi LIKE '%YAPI'"
+     },
+     {
+      "id": "S39",
+      "bolum": "test",
+      "beklenen": [
+       "D01"
+      ],
+      "bulunan": [
+       "D01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, kal.miktar FROM siparis sip JOIN siparis_kalem kal ON kal.siparis_no = kal.siparis_no"
+     },
+     {
+      "id": "S40",
+      "bolum": "test",
+      "beklenen": [
+       "S01"
+      ],
+      "bulunan": [
+       "S01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi, sip.tutar FROM musteri mus, siparis sip WHERE mus.musteri_no = sip.musteri_no(+)"
+     },
+     {
+      "id": "S41",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "MERGE INTO urun hed USING (SELECT kal.urun_no FROM siparis_kalem kal GROUP BY kal.urun_no) kay ON (hed.urun_no = kay.urun_no) WHEN MATCHED THEN UPDATE SET hed.satista = 1"
+     },
+     {
+      "id": "S42",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi, SUM(kal.miktar * kal.birim_fiyat) AS ciro FROM urun urn JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no GROUP BY urn.urun_adi HAVING SUM(kal.miktar) > 10 ORDER BY ciro DESC FETCH FIRST 5 ROWS ONLY"
+     }
+    ],
+    "zaman": "2026-12-26T19:21:03"
+   },
+   "kural": {
+    "kural": 12,
+    "dogru": 10,
+    "oran": 0.833,
+    "ortanca_sure": 23.4,
+    "detay": [
+     {
+      "bolum": "test",
+      "metin": "Virgülleri satırın sonuna koy",
+      "beklenen": {
+       "comma_position": "trailing"
+      },
+      "bulunan": {
+       "comma_position": "trailing"
+      },
+      "dogru": true,
+      "aciklama": "Virgülleri satır sonuna koyma isteği trailing ayarına çevrildi.",
+      "sure": 27.9
+     },
+     {
+      "bolum": "test",
+      "metin": "2 boşlukla girintile",
+      "beklenen": {
+       "indent_size": 2
+      },
+      "bulunan": null,
+      "dogru": false,
+      "aciklama": "Sadece \"2 boşlukla girintile\" ifadesi var, diğer ayarlar belirtilmemiş.",
+      "sure": 22.9
+     },
+     {
+      "bolum": "test",
+      "metin": "Anahtar kelimeler küçük harfle yazılsın",
+      "beklenen": {
+       "keyword_case": "lower"
+      },
+      "bulunan": {
+       "keyword_case": "lower"
+      },
+      "dogru": true,
+      "aciklama": "Anahtar kelimelerin küçük harfle yazılması istendi.",
+      "sure": 23.3
+     },
+     {
+      "bolum": "test",
+      "metin": "Tablo ve kolon isimleri büyük harf olsun",
+      "beklenen": {
+       "table_case": "upper",
+       "column_case": "upper"
+      },
+      "bulunan": {
+       "table_case": "upper",
+       "column_case": "upper"
+      },
+      "dogru": true,
+      "aciklama": "Tablo ve kolon isimlerinin büyük harf olması istendi.",
+      "sure": 25.1
+     },
+     {
+      "bolum": "test",
+      "metin": "Sadece kolon adları büyük harf",
+      "beklenen": {
+       "column_case": "upper"
+      },
+      "bulunan": {
+       "column_case": "upper"
+      },
+      "dogru": true,
+      "aciklama": "Kullanıcı sadece kolon adlarının büyük harf istedi.",
+      "sure": 22.3
+     },
+     {
+      "bolum": "test",
+      "metin": "AND ve OR WHERE ile aynı hizada olsun",
+      "beklenen": {
+       "andor_indent": 0
+      },
+      "bulunan": {
+       "andor_indent": 0
+      },
+      "dogru": true,
+      "aciklama": "Kullanıcı AND ve OR'un WHERE ile aynı hizada olmasını istedi.",
+      "sure": 24.4
+     },
+     {
+      "bolum": "test",
+      "metin": "AND satır sonunda kalsın",
+      "beklenen": {
+       "andor_position": "trailing"
+      },
+      "bulunan": {
+       "andor_position": "trailing"
+      },
+      "dogru": true,
+      "aciklama": "AND satır sonunda kalmalı.",
+      "sure": 21.5
+     },
+     {
+      "bolum": "test",
+      "metin": "WHERE 1=1 kullanma",
+      "beklenen": {
+       "where_1_1": false
+      },
+      "bulunan": {
+       "where_1_1": false
+      },
+      "dogru": true,
+      "aciklama": "WHERE 1=1 kullanma isteği where_1_1=false olarak ayarlandı.",
+      "sure": 23.4
+     },
+     {
+      "bolum": "test",
+      "metin": "ON koşulu JOIN ile aynı satırda olsun",
+      "beklenen": {
+       "on_newline": false
+      },
+      "bulunan": null,
+      "dogru": false,
+      "aciklama": "Kullanıcı \"ON koşulu JOIN ile aynı satırda olsun\" demiş ancak mevcut ayarlarda bu doğrudan bir parametre yok. En yakın olan \"on_newline\" (true=false) ve \"join_newline\" (true=false) var, ancak bunlar tek başına yeterli değil ve kullanıcı bunu açıkça belirtmemiş.",
+      "sure": 30.3
+     },
+     {
+      "bolum": "test",
+      "metin": "Satırlar en fazla 100 karakter olsun",
+      "beklenen": {
+       "max_line": 100
+      },
+      "bulunan": {
+       "max_line": 100
+      },
+      "dogru": true,
+      "aciklama": "Satır uzunluğunun 100 karakter olması istendi.",
+      "sure": 22.1
+     },
+     {
+      "bolum": "test",
+      "metin": "Kolon takma adlarında AS yazma",
+      "beklenen": {
+       "column_as": false
+      },
+      "bulunan": {
+       "column_as": false
+      },
+      "dogru": true,
+      "aciklama": "Kullanıcı kolon takma adlarında AS yazılmamasını istedi.",
+      "sure": 21.8
+     },
+     {
+      "bolum": "test",
+      "metin": "Tablo adlarını Türkçeden İngilizceye çevir",
+      "beklenen": null,
+      "bulunan": null,
+      "dogru": true,
+      "aciklama": "Kullanıcı tablo isimlerinin dilini değiştirmeyi istiyor, ancak mevcut ayarlar sadece harf büyüklüğü (upper/lower) ile ilgili. Dil çevirisi yapacak bir ayar bulunmuyor.",
+      "sure": 26.2
+     }
+    ],
+    "zaman": "2026-12-26T19:25:55"
+   }
+  },
+  "test": {
+   "format": {
+    "cikti": 256,
+    "anlam_koruma": 1.0,
+    "kararlilik": 1.0,
+    "format_uyumu": 1.0,
+    "zaman": "2026-12-26T19:32:02"
+   },
+   "kod": {
+    "sorgu": 22,
+    "dogru": 15,
+    "fazla": 4,
+    "eksik": 0,
+    "yakalama": 1.0,
+    "isabet": 0.789,
+    "tam_dogru_sorgu": 18,
+    "ortanca_sure": 0,
+    "model_cagrilan": 0,
+    "hata": 0,
+    "detay": [
+     {
+      "id": "S43",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi FROM urun urn LEFT JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no WHERE kal.miktar > 5"
+     },
+     {
+      "id": "S44",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per LEFT JOIN birim bir ON bir.birim_no = per.birim_no WHERE bir.birim_no IS NULL"
+     },
+     {
+      "id": "S45",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, mus.sehir FROM siparis sip LEFT JOIN musteri mus ON mus.musteri_no = sip.musteri_no WHERE mus.sehir IN ('ANKARA', 'IZMIR')"
+     },
+     {
+      "id": "S46",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT yon.yonetici_no FROM personel yon)"
+     },
+     {
+      "id": "S47",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE mus.temsilci_no NOT IN (SELECT per.personel_no FROM personel per WHERE per.cikis_tarihi IS NOT NULL)"
+     },
+     {
+      "id": "S48",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "WITH amir AS (SELECT per.yonetici_no FROM personel per WHERE per.yonetici_no IS NOT NULL) SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT ami.yonetici_no FROM amir ami)"
+     },
+     {
+      "id": "S49",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi FROM urun urn WHERE urn.kategori_no NOT IN (SELECT dig.kategori_no FROM urun dig WHERE dig.satista = 0)"
+     },
+     {
+      "id": "S50",
+      "bolum": "test",
+      "beklenen": [
+       "D11"
+      ],
+      "bulunan": [
+       "D11"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT bir.birim_adi FROM birim bir JOIN personel per ON per.birim_no = bir.birim_no WHERE per.maas > 80000"
+     },
+     {
+      "id": "S51",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D11"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT mus.sehir, urn.urun_adi FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no JOIN siparis_kalem kal ON kal.siparis_no = sip.siparis_no JOIN urun urn ON urn.urun_no = kal.urun_no"
+     },
+     {
+      "id": "S52",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT sip.durum FROM siparis sip WHERE sip.tutar > 0"
+     },
+     {
+      "id": "S53",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.sehir FROM musteri mus UNION SELECT dig.segment FROM musteri dig"
+     },
+     {
+      "id": "S54",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT 'AKTIF' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NULL UNION SELECT 'AYRILDI' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NOT NULL"
+     },
+     {
+      "id": "S55",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_no FROM urun urn WHERE urn.satista = 1 UNION SELECT urn.urun_no FROM urun urn WHERE urn.kategori_no = 3"
+     },
+     {
+      "id": "S56",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT 'A' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar < 100 UNION SELECT 'B' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar >= 100"
+     },
+     {
+      "id": "S57",
+      "bolum": "test",
+      "beklenen": [
+       "P05"
+      ],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT bir.birim_adi, (SELECT MAX(per.maas) FROM personel per WHERE per.birim_no = bir.birim_no) AS en_yuksek FROM birim bir"
+     },
+     {
+      "id": "S58",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, sip.tutar / (SELECT SUM(tum.tutar) FROM siparis tum) AS oran FROM siparis sip"
+     },
+     {
+      "id": "S59",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "P01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE SUBSTR(mus.vergi_no, 1, 3) = '123'"
+     },
+     {
+      "id": "S60",
+      "bolum": "test",
+      "beklenen": [
+       "D02",
+       "D09"
+      ],
+      "bulunan": [
+       "D02",
+       "D09"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi <> NULL OR per.ad_soyad = ''"
+     },
+     {
+      "id": "S61",
+      "bolum": "test",
+      "beklenen": [
+       "D08"
+      ],
+      "bulunan": [
+       "D08"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "UPDATE siparis SET durum = 'IPTAL' WHERE siparis_tarihi < '2020-01-01'"
+     },
+     {
+      "id": "S62",
+      "bolum": "test",
+      "beklenen": [
+       "D01",
+       "S01"
+      ],
+      "bulunan": [
+       "D01",
+       "S01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi, kal.miktar FROM urun urn, siparis_kalem kal WHERE urn.satista = 1"
+     },
+     {
+      "id": "S63",
+      "bolum": "test",
+      "beklenen": [
+       "D07"
+      ],
+      "bulunan": [
+       "D07"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE ROWNUM < 6 ORDER BY sip.siparis_tarihi"
+     },
+     {
+      "id": "S64",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad, bir.birim_adi FROM personel per JOIN birim bir ON bir.birim_no = per.birim_no WHERE per.maas BETWEEN 1000 AND 5000 AND bir.birim_adi LIKE 'SATIS%' ORDER BY per.ad_soyad"
+     }
+    ],
+    "zaman": "2026-12-26T19:32:02"
+   },
+   "agent": {
+    "sorgu": 22,
+    "dogru": 13,
+    "fazla": 1,
+    "eksik": 2,
+    "yakalama": 0.867,
+    "isabet": 0.929,
+    "tam_dogru_sorgu": 19,
+    "ortanca_sure": 23.1,
+    "model_cagrilan": 11,
+    "hata": 0,
+    "detay": [
+     {
+      "id": "S43",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 30.0,
+      "sql": "SELECT urn.urun_adi FROM urun urn LEFT JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no WHERE kal.miktar > 5"
+     },
+     {
+      "id": "S44",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per LEFT JOIN birim bir ON bir.birim_no = per.birim_no WHERE bir.birim_no IS NULL"
+     },
+     {
+      "id": "S45",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 22.8,
+      "sql": "SELECT sip.siparis_no, mus.sehir FROM siparis sip LEFT JOIN musteri mus ON mus.musteri_no = sip.musteri_no WHERE mus.sehir IN ('ANKARA', 'IZMIR')"
+     },
+     {
+      "id": "S46",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 24.7,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT yon.yonetici_no FROM personel yon)"
+     },
+     {
+      "id": "S47",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE mus.temsilci_no NOT IN (SELECT per.personel_no FROM personel per WHERE per.cikis_tarihi IS NOT NULL)"
+     },
+     {
+      "id": "S48",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 23.1,
+      "sql": "WITH amir AS (SELECT per.yonetici_no FROM personel per WHERE per.yonetici_no IS NOT NULL) SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT ami.yonetici_no FROM amir ami)"
+     },
+     {
+      "id": "S49",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 23.9,
+      "sql": "SELECT urn.urun_adi FROM urun urn WHERE urn.kategori_no NOT IN (SELECT dig.kategori_no FROM urun dig WHERE dig.satista = 0)"
+     },
+     {
+      "id": "S50",
+      "bolum": "test",
+      "beklenen": [
+       "D11"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 22.9,
+      "sql": "SELECT DISTINCT bir.birim_adi FROM birim bir JOIN personel per ON per.birim_no = bir.birim_no WHERE per.maas > 80000"
+     },
+     {
+      "id": "S51",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 28.1,
+      "sql": "SELECT DISTINCT mus.sehir, urn.urun_adi FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no JOIN siparis_kalem kal ON kal.siparis_no = sip.siparis_no JOIN urun urn ON urn.urun_no = kal.urun_no"
+     },
+     {
+      "id": "S52",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT sip.durum FROM siparis sip WHERE sip.tutar > 0"
+     },
+     {
+      "id": "S53",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 19.3,
+      "sql": "SELECT mus.sehir FROM musteri mus UNION SELECT dig.segment FROM musteri dig"
+     },
+     {
+      "id": "S54",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 20.6,
+      "sql": "SELECT 'AKTIF' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NULL UNION SELECT 'AYRILDI' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NOT NULL"
+     },
+     {
+      "id": "S55",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 20.0,
+      "sql": "SELECT urn.urun_no FROM urun urn WHERE urn.satista = 1 UNION SELECT urn.urun_no FROM urun urn WHERE urn.kategori_no = 3"
+     },
+     {
+      "id": "S56",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 30.4,
+      "sql": "SELECT 'A' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar < 100 UNION SELECT 'B' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar >= 100"
+     },
+     {
+      "id": "S57",
+      "bolum": "test",
+      "beklenen": [
+       "P05"
+      ],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT bir.birim_adi, (SELECT MAX(per.maas) FROM personel per WHERE per.birim_no = bir.birim_no) AS en_yuksek FROM birim bir"
+     },
+     {
+      "id": "S58",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, sip.tutar / (SELECT SUM(tum.tutar) FROM siparis tum) AS oran FROM siparis sip"
+     },
+     {
+      "id": "S59",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "P01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE SUBSTR(mus.vergi_no, 1, 3) = '123'"
+     },
+     {
+      "id": "S60",
+      "bolum": "test",
+      "beklenen": [
+       "D02",
+       "D09"
+      ],
+      "bulunan": [
+       "D02",
+       "D09"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi <> NULL OR per.ad_soyad = ''"
+     },
+     {
+      "id": "S61",
+      "bolum": "test",
+      "beklenen": [
+       "D08"
+      ],
+      "bulunan": [
+       "D08"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "UPDATE siparis SET durum = 'IPTAL' WHERE siparis_tarihi < '2020-01-01'"
+     },
+     {
+      "id": "S62",
+      "bolum": "test",
+      "beklenen": [
+       "D01",
+       "S01"
+      ],
+      "bulunan": [
+       "D01",
+       "S01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi, kal.miktar FROM urun urn, siparis_kalem kal WHERE urn.satista = 1"
+     },
+     {
+      "id": "S63",
+      "bolum": "test",
+      "beklenen": [
+       "D07"
+      ],
+      "bulunan": [
+       "D07"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE ROWNUM < 6 ORDER BY sip.siparis_tarihi"
+     },
+     {
+      "id": "S64",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad, bir.birim_adi FROM personel per JOIN birim bir ON bir.birim_no = per.birim_no WHERE per.maas BETWEEN 1000 AND 5000 AND bir.birim_adi LIKE 'SATIS%' ORDER BY per.ad_soyad"
+     }
+    ],
+    "zaman": "2026-12-26T19:36:28"
+   },
+   "kural": {
+    "kural": 12,
+    "dogru": 11,
+    "oran": 0.917,
+    "ortanca_sure": 21.5,
+    "detay": [
+     {
+      "bolum": "test",
+      "metin": "Virgül kolonun arkasında, satırın bittiği yerde dursun",
+      "beklenen": {
+       "comma_position": "trailing"
+      },
+      "bulunan": {
+       "comma_position": "trailing"
+      },
+      "dogru": true,
+      "aciklama": "Virgülün satır sonuna yerleştirilmesi istendi.",
+      "sure": 20.8
+     },
+     {
+      "bolum": "test",
+      "metin": "Bir seviye girinti 3 boşluk olsun",
+      "beklenen": {
+       "indent_size": 3
+      },
+      "bulunan": {
+       "indent_size": 3
+      },
+      "dogru": true,
+      "aciklama": "Girinti türü ve boyutu belirlendi.",
+      "sure": 21.4
+     },
+     {
+      "bolum": "test",
+      "metin": "SELECT, FROM gibi kelimeleri küçük yaz",
+      "beklenen": {
+       "keyword_case": "lower"
+      },
+      "bulunan": {
+       "keyword_case": "lower"
+      },
+      "dogru": true,
+      "aciklama": "Anahtar kelime ve fonksiyon harflerini küçük yapmak için keyword_case ayarını değiştirdim.",
+      "sure": 21.7
+     },
+     {
+      "bolum": "test",
+      "metin": "Tablo isimleri büyük, kolon isimleri küçük olsun",
+      "beklenen": {
+       "table_case": "upper"
+      },
+      "bulunan": {
+       "table_case": "upper"
+      },
+      "dogru": true,
+      "aciklama": "Tablo ve kolon harfleri için ayar yapıldı.",
+      "sure": 22.0
+     },
+     {
+      "bolum": "test",
+      "metin": "AND ve OR üç seviye içeriden başlasın",
+      "beklenen": {
+       "andor_indent": 3
+      },
+      "bulunan": {
+       "andor_indent": 3
+      },
+      "dogru": true,
+      "aciklama": "AND ve OR'un WHERE'den 3 seviye daha fazla girintili olması istendi.",
+      "sure": 20.7
+     },
+     {
+      "bolum": "test",
+      "metin": "OR ve AND satırın sonuna yazılsın",
+      "beklenen": {
+       "andor_position": "trailing"
+      },
+      "bulunan": {
+       "andor_position": "trailing"
+      },
+      "dogru": true,
+      "aciklama": "AND ve OR koşullarının satır sonuna yazılması istendi.",
+      "sure": 20.2
+     },
+     {
+      "bolum": "test",
+      "metin": "1=1 ekleme",
+      "beklenen": {
+       "where_1_1": false
+      },
+      "bulunan": null,
+      "dogru": false,
+      "aciklama": "İstenen \"1=1 ekleme\" ayarı belirsiz; hangi koşul durumunda (WHERE'de iki veya daha fazla koşul varsa) uygulanacağını belirtmedi.",
+      "sure": 21.6
+     },
+     {
+      "bolum": "test",
+      "metin": "JOIN'ler yeni satıra geçmesin",
+      "beklenen": {
+       "join_newline": false
+      },
+      "bulunan": {
+       "join_newline": false
+      },
+      "dogru": true,
+      "aciklama": "JOIN'lerin aynı satırda kalması istendi.",
+      "sure": 20.0
+     },
+     {
+      "bolum": "test",
+      "metin": "Kolonlar alt alta değil yan yana yazılsın",
+      "beklenen": {
+       "column_per_line": false
+      },
+      "bulunan": {
+       "column_per_line": false
+      },
+      "dogru": true,
+      "aciklama": "Kolonların yan yana yazılması istendi, bu yüzden her kolonun ayrı satırda olması engellendi.",
+      "sure": 21.3
+     },
+     {
+      "bolum": "test",
+      "metin": "Satır uzunluğu 80 karakteri geçmesin",
+      "beklenen": {
+       "max_line": 80
+      },
+      "bulunan": {
+       "max_line": 80
+      },
+      "dogru": true,
+      "aciklama": "Sadece max_line ayarı açıkça belirtilmiş, diğer ayarlar cümlede yok.",
+      "sure": 22.0
+     },
+     {
+      "bolum": "test",
+      "metin": "Boşluk yerine sekme kullan ve virgülleri sona al",
+      "beklenen": {
+       "indent_type": "tab",
+       "comma_position": "trailing"
+      },
+      "bulunan": {
+       "indent_type": "tab",
+       "comma_position": "trailing"
+      },
+      "dogru": true,
+      "aciklama": "İstenen ayarlar net bir şekilde belirtilmiş.",
+      "sure": 22.0
+     },
+     {
+      "bolum": "test",
+      "metin": "Kullanılmayan kolonları SELECT listesinden çıkar",
+      "beklenen": null,
+      "bulunan": null,
+      "dogru": true,
+      "aciklama": "Bu istek, formatlayıcı ayarlarıyla değil, sorgu içeriği işleme mantığıyla ilgilidir. Formatlayıcı kuralları yazım stilini belirler, sorgu yapısını değiştirmez.",
+      "sure": 24.1
+     }
+    ],
+    "zaman": "2026-12-26T19:40:46"
+   },
+   "baglamsiz": {
+    "sorgu": 22,
+    "dogru": 11,
+    "fazla": 1,
+    "eksik": 4,
+    "yakalama": 0.733,
+    "isabet": 0.917,
+    "tam_dogru_sorgu": 17,
+    "ortanca_sure": 17.9,
+    "model_cagrilan": 11,
+    "hata": 0,
+    "detay": [
+     {
+      "id": "S43",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 20.1,
+      "sql": "SELECT urn.urun_adi FROM urun urn LEFT JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no WHERE kal.miktar > 5"
+     },
+     {
+      "id": "S44",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per LEFT JOIN birim bir ON bir.birim_no = per.birim_no WHERE bir.birim_no IS NULL"
+     },
+     {
+      "id": "S45",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 17.9,
+      "sql": "SELECT sip.siparis_no, mus.sehir FROM siparis sip LEFT JOIN musteri mus ON mus.musteri_no = sip.musteri_no WHERE mus.sehir IN ('ANKARA', 'IZMIR')"
+     },
+     {
+      "id": "S46",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 20.8,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT yon.yonetici_no FROM personel yon)"
+     },
+     {
+      "id": "S47",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE mus.temsilci_no NOT IN (SELECT per.personel_no FROM personel per WHERE per.cikis_tarihi IS NOT NULL)"
+     },
+     {
+      "id": "S48",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 19.2,
+      "sql": "WITH amir AS (SELECT per.yonetici_no FROM personel per WHERE per.yonetici_no IS NOT NULL) SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT ami.yonetici_no FROM amir ami)"
+     },
+     {
+      "id": "S49",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 20.5,
+      "sql": "SELECT urn.urun_adi FROM urun urn WHERE urn.kategori_no NOT IN (SELECT dig.kategori_no FROM urun dig WHERE dig.satista = 0)"
+     },
+     {
+      "id": "S50",
+      "bolum": "test",
+      "beklenen": [
+       "D11"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 12.3,
+      "sql": "SELECT DISTINCT bir.birim_adi FROM birim bir JOIN personel per ON per.birim_no = bir.birim_no WHERE per.maas > 80000"
+     },
+     {
+      "id": "S51",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 13.4,
+      "sql": "SELECT DISTINCT mus.sehir, urn.urun_adi FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no JOIN siparis_kalem kal ON kal.siparis_no = sip.siparis_no JOIN urun urn ON urn.urun_no = kal.urun_no"
+     },
+     {
+      "id": "S52",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT sip.durum FROM siparis sip WHERE sip.tutar > 0"
+     },
+     {
+      "id": "S53",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 17.4,
+      "sql": "SELECT mus.sehir FROM musteri mus UNION SELECT dig.segment FROM musteri dig"
+     },
+     {
+      "id": "S54",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 15.2,
+      "sql": "SELECT 'AKTIF' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NULL UNION SELECT 'AYRILDI' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NOT NULL"
+     },
+     {
+      "id": "S55",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 13.7,
+      "sql": "SELECT urn.urun_no FROM urun urn WHERE urn.satista = 1 UNION SELECT urn.urun_no FROM urun urn WHERE urn.kategori_no = 3"
+     },
+     {
+      "id": "S56",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 22.4,
+      "sql": "SELECT 'A' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar < 100 UNION SELECT 'B' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar >= 100"
+     },
+     {
+      "id": "S57",
+      "bolum": "test",
+      "beklenen": [
+       "P05"
+      ],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT bir.birim_adi, (SELECT MAX(per.maas) FROM personel per WHERE per.birim_no = bir.birim_no) AS en_yuksek FROM birim bir"
+     },
+     {
+      "id": "S58",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, sip.tutar / (SELECT SUM(tum.tutar) FROM siparis tum) AS oran FROM siparis sip"
+     },
+     {
+      "id": "S59",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "P01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE SUBSTR(mus.vergi_no, 1, 3) = '123'"
+     },
+     {
+      "id": "S60",
+      "bolum": "test",
+      "beklenen": [
+       "D02",
+       "D09"
+      ],
+      "bulunan": [
+       "D02",
+       "D09"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi <> NULL OR per.ad_soyad = ''"
+     },
+     {
+      "id": "S61",
+      "bolum": "test",
+      "beklenen": [
+       "D08"
+      ],
+      "bulunan": [
+       "D08"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "UPDATE siparis SET durum = 'IPTAL' WHERE siparis_tarihi < '2020-01-01'"
+     },
+     {
+      "id": "S62",
+      "bolum": "test",
+      "beklenen": [
+       "D01",
+       "S01"
+      ],
+      "bulunan": [
+       "D01",
+       "S01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi, kal.miktar FROM urun urn, siparis_kalem kal WHERE urn.satista = 1"
+     },
+     {
+      "id": "S63",
+      "bolum": "test",
+      "beklenen": [
+       "D07"
+      ],
+      "bulunan": [
+       "D07"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE ROWNUM < 6 ORDER BY sip.siparis_tarihi"
+     },
+     {
+      "id": "S64",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad, bir.birim_adi FROM personel per JOIN birim bir ON bir.birim_no = per.birim_no WHERE per.maas BETWEEN 1000 AND 5000 AND bir.birim_adi LIKE 'SATIS%' ORDER BY per.ad_soyad"
+     }
+    ],
+    "zaman": "2026-12-26T19:43:58"
+   },
+   "yalniz_model": {
+    "sorgu": 22,
+    "dogru": 10,
+    "fazla": 12,
+    "eksik": 5,
+    "yakalama": 0.667,
+    "isabet": 0.455,
+    "tam_dogru_sorgu": 10,
+    "ortanca_sure": 12.9,
+    "model_cagrilan": 22,
+    "hata": 0,
+    "detay": [
+     {
+      "id": "S43",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 26.1,
+      "sql": "SELECT urn.urun_adi FROM urun urn LEFT JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no WHERE kal.miktar > 5"
+     },
+     {
+      "id": "S44",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 11.9,
+      "sql": "SELECT per.ad_soyad FROM personel per LEFT JOIN birim bir ON bir.birim_no = per.birim_no WHERE bir.birim_no IS NULL"
+     },
+     {
+      "id": "S45",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 13.2,
+      "sql": "SELECT sip.siparis_no, mus.sehir FROM siparis sip LEFT JOIN musteri mus ON mus.musteri_no = sip.musteri_no WHERE mus.sehir IN ('ANKARA', 'IZMIR')"
+     },
+     {
+      "id": "S46",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 11.9,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT yon.yonetici_no FROM personel yon)"
+     },
+     {
+      "id": "S47",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 12.4,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE mus.temsilci_no NOT IN (SELECT per.personel_no FROM personel per WHERE per.cikis_tarihi IS NOT NULL)"
+     },
+     {
+      "id": "S48",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 12.8,
+      "sql": "WITH amir AS (SELECT per.yonetici_no FROM personel per WHERE per.yonetici_no IS NOT NULL) SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT ami.yonetici_no FROM amir ami)"
+     },
+     {
+      "id": "S49",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 12.1,
+      "sql": "SELECT urn.urun_adi FROM urun urn WHERE urn.kategori_no NOT IN (SELECT dig.kategori_no FROM urun dig WHERE dig.satista = 0)"
+     },
+     {
+      "id": "S50",
+      "bolum": "test",
+      "beklenen": [
+       "D11"
+      ],
+      "bulunan": [
+       "N01"
+      ],
+      "hata": "",
+      "sure": 13.0,
+      "sql": "SELECT DISTINCT bir.birim_adi FROM birim bir JOIN personel per ON per.birim_no = bir.birim_no WHERE per.maas > 80000"
+     },
+     {
+      "id": "S51",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 11.8,
+      "sql": "SELECT DISTINCT mus.sehir, urn.urun_adi FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no JOIN siparis_kalem kal ON kal.siparis_no = sip.siparis_no JOIN urun urn ON urn.urun_no = kal.urun_no"
+     },
+     {
+      "id": "S52",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "N03"
+      ],
+      "hata": "",
+      "sure": 12.0,
+      "sql": "SELECT DISTINCT sip.durum FROM siparis sip WHERE sip.tutar > 0"
+     },
+     {
+      "id": "S53",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 11.7,
+      "sql": "SELECT mus.sehir FROM musteri mus UNION SELECT dig.segment FROM musteri dig"
+     },
+     {
+      "id": "S54",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 14.7,
+      "sql": "SELECT 'AKTIF' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NULL UNION SELECT 'AYRILDI' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NOT NULL"
+     },
+     {
+      "id": "S55",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 12.7,
+      "sql": "SELECT urn.urun_no FROM urun urn WHERE urn.satista = 1 UNION SELECT urn.urun_no FROM urun urn WHERE urn.kategori_no = 3"
+     },
+     {
+      "id": "S56",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [
+       "P04"
+      ],
+      "hata": "",
+      "sure": 13.9,
+      "sql": "SELECT 'A' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar < 100 UNION SELECT 'B' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar >= 100"
+     },
+     {
+      "id": "S57",
+      "bolum": "test",
+      "beklenen": [
+       "P05"
+      ],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 14.2,
+      "sql": "SELECT bir.birim_adi, (SELECT MAX(per.maas) FROM personel per WHERE per.birim_no = bir.birim_no) AS en_yuksek FROM birim bir"
+     },
+     {
+      "id": "S58",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "N03"
+      ],
+      "hata": "",
+      "sure": 13.0,
+      "sql": "SELECT sip.siparis_no, sip.tutar / (SELECT SUM(tum.tutar) FROM siparis tum) AS oran FROM siparis sip"
+     },
+     {
+      "id": "S59",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "N03",
+       "P06"
+      ],
+      "hata": "",
+      "sure": 14.7,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE SUBSTR(mus.vergi_no, 1, 3) = '123'"
+     },
+     {
+      "id": "S60",
+      "bolum": "test",
+      "beklenen": [
+       "D02",
+       "D09"
+      ],
+      "bulunan": [
+       "D02"
+      ],
+      "hata": "",
+      "sure": 14.2,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi <> NULL OR per.ad_soyad = ''"
+     },
+     {
+      "id": "S61",
+      "bolum": "test",
+      "beklenen": [
+       "D08"
+      ],
+      "bulunan": [
+       "D05"
+      ],
+      "hata": "",
+      "sure": 14.1,
+      "sql": "UPDATE siparis SET durum = 'IPTAL' WHERE siparis_tarihi < '2020-01-01'"
+     },
+     {
+      "id": "S62",
+      "bolum": "test",
+      "beklenen": [
+       "D01",
+       "S01"
+      ],
+      "bulunan": [
+       "D01",
+       "N02"
+      ],
+      "hata": "",
+      "sure": 13.8,
+      "sql": "SELECT urn.urun_adi, kal.miktar FROM urun urn, siparis_kalem kal WHERE urn.satista = 1"
+     },
+     {
+      "id": "S63",
+      "bolum": "test",
+      "beklenen": [
+       "D07"
+      ],
+      "bulunan": [
+       "D07"
+      ],
+      "hata": "",
+      "sure": 12.3,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE ROWNUM < 6 ORDER BY sip.siparis_tarihi"
+     },
+     {
+      "id": "S64",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "P02"
+      ],
+      "hata": "",
+      "sure": 12.3,
+      "sql": "SELECT per.ad_soyad, bir.birim_adi FROM personel per JOIN birim bir ON bir.birim_no = per.birim_no WHERE per.maas BETWEEN 1000 AND 5000 AND bir.birim_adi LIKE 'SATIS%' ORDER BY per.ad_soyad"
+     }
+    ],
+    "zaman": "2026-12-26T19:48:57"
+   },
+   "araclar": {
+    "sorgu": 22,
+    "dogru": 13,
+    "fazla": 1,
+    "eksik": 2,
+    "yakalama": 0.867,
+    "isabet": 0.929,
+    "tam_dogru_sorgu": 19,
+    "ortanca_sure": 74.2,
+    "model_cagrilan": 11,
+    "hata": 0,
+    "detay": [
+     {
+      "id": "S43",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 65.3,
+      "sql": "SELECT urn.urun_adi FROM urun urn LEFT JOIN siparis_kalem kal ON kal.urun_no = urn.urun_no WHERE kal.miktar > 5"
+     },
+     {
+      "id": "S44",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per LEFT JOIN birim bir ON bir.birim_no = per.birim_no WHERE bir.birim_no IS NULL"
+     },
+     {
+      "id": "S45",
+      "bolum": "test",
+      "beklenen": [
+       "D04"
+      ],
+      "bulunan": [
+       "D04"
+      ],
+      "hata": "",
+      "sure": 53.7,
+      "sql": "SELECT sip.siparis_no, mus.sehir FROM siparis sip LEFT JOIN musteri mus ON mus.musteri_no = sip.musteri_no WHERE mus.sehir IN ('ANKARA', 'IZMIR')"
+     },
+     {
+      "id": "S46",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 82.8,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT yon.yonetici_no FROM personel yon)"
+     },
+     {
+      "id": "S47",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE mus.temsilci_no NOT IN (SELECT per.personel_no FROM personel per WHERE per.cikis_tarihi IS NOT NULL)"
+     },
+     {
+      "id": "S48",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 72.7,
+      "sql": "WITH amir AS (SELECT per.yonetici_no FROM personel per WHERE per.yonetici_no IS NOT NULL) SELECT per.ad_soyad FROM personel per WHERE per.personel_no NOT IN (SELECT ami.yonetici_no FROM amir ami)"
+     },
+     {
+      "id": "S49",
+      "bolum": "test",
+      "beklenen": [
+       "D03"
+      ],
+      "bulunan": [
+       "D03"
+      ],
+      "hata": "",
+      "sure": 94.5,
+      "sql": "SELECT urn.urun_adi FROM urun urn WHERE urn.kategori_no NOT IN (SELECT dig.kategori_no FROM urun dig WHERE dig.satista = 0)"
+     },
+     {
+      "id": "S50",
+      "bolum": "test",
+      "beklenen": [
+       "D11"
+      ],
+      "bulunan": [
+       "D11"
+      ],
+      "hata": "",
+      "sure": 62.0,
+      "sql": "SELECT DISTINCT bir.birim_adi FROM birim bir JOIN personel per ON per.birim_no = bir.birim_no WHERE per.maas > 80000"
+     },
+     {
+      "id": "S51",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [
+       "D11"
+      ],
+      "hata": "",
+      "sure": 72.1,
+      "sql": "SELECT DISTINCT mus.sehir, urn.urun_adi FROM musteri mus JOIN siparis sip ON sip.musteri_no = mus.musteri_no JOIN siparis_kalem kal ON kal.siparis_no = sip.siparis_no JOIN urun urn ON urn.urun_no = kal.urun_no"
+     },
+     {
+      "id": "S52",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT DISTINCT sip.durum FROM siparis sip WHERE sip.tutar > 0"
+     },
+     {
+      "id": "S53",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 75.0,
+      "sql": "SELECT mus.sehir FROM musteri mus UNION SELECT dig.segment FROM musteri dig"
+     },
+     {
+      "id": "S54",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 82.4,
+      "sql": "SELECT 'AKTIF' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NULL UNION SELECT 'AYRILDI' AS durum, per.ad_soyad FROM personel per WHERE per.cikis_tarihi IS NOT NULL"
+     },
+     {
+      "id": "S55",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 74.2,
+      "sql": "SELECT urn.urun_no FROM urun urn WHERE urn.satista = 1 UNION SELECT urn.urun_no FROM urun urn WHERE urn.kategori_no = 3"
+     },
+     {
+      "id": "S56",
+      "bolum": "test",
+      "beklenen": [
+       "P04"
+      ],
+      "bulunan": [],
+      "hata": "",
+      "sure": 85.2,
+      "sql": "SELECT 'A' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar < 100 UNION SELECT 'B' AS grup, sip.siparis_no, sip.tutar FROM siparis sip WHERE sip.tutar >= 100"
+     },
+     {
+      "id": "S57",
+      "bolum": "test",
+      "beklenen": [
+       "P05"
+      ],
+      "bulunan": [
+       "P05"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT bir.birim_adi, (SELECT MAX(per.maas) FROM personel per WHERE per.birim_no = bir.birim_no) AS en_yuksek FROM birim bir"
+     },
+     {
+      "id": "S58",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no, sip.tutar / (SELECT SUM(tum.tutar) FROM siparis tum) AS oran FROM siparis sip"
+     },
+     {
+      "id": "S59",
+      "bolum": "test",
+      "beklenen": [
+       "P01"
+      ],
+      "bulunan": [
+       "P01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT mus.musteri_adi FROM musteri mus WHERE SUBSTR(mus.vergi_no, 1, 3) = '123'"
+     },
+     {
+      "id": "S60",
+      "bolum": "test",
+      "beklenen": [
+       "D02",
+       "D09"
+      ],
+      "bulunan": [
+       "D02",
+       "D09"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad FROM personel per WHERE per.cikis_tarihi <> NULL OR per.ad_soyad = ''"
+     },
+     {
+      "id": "S61",
+      "bolum": "test",
+      "beklenen": [
+       "D08"
+      ],
+      "bulunan": [
+       "D08"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "UPDATE siparis SET durum = 'IPTAL' WHERE siparis_tarihi < '2020-01-01'"
+     },
+     {
+      "id": "S62",
+      "bolum": "test",
+      "beklenen": [
+       "D01",
+       "S01"
+      ],
+      "bulunan": [
+       "D01",
+       "S01"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT urn.urun_adi, kal.miktar FROM urun urn, siparis_kalem kal WHERE urn.satista = 1"
+     },
+     {
+      "id": "S63",
+      "bolum": "test",
+      "beklenen": [
+       "D07"
+      ],
+      "bulunan": [
+       "D07"
+      ],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT sip.siparis_no FROM siparis sip WHERE ROWNUM < 6 ORDER BY sip.siparis_tarihi"
+     },
+     {
+      "id": "S64",
+      "bolum": "test",
+      "beklenen": [],
+      "bulunan": [],
+      "hata": "",
+      "sure": 0.0,
+      "sql": "SELECT per.ad_soyad, bir.birim_adi FROM personel per JOIN birim bir ON bir.birim_no = per.birim_no WHERE per.maas BETWEEN 1000 AND 5000 AND bir.birim_adi LIKE 'SATIS%' ORDER BY per.ad_soyad"
+     }
+    ],
+    "zaman": "2026-12-26T20:02:37"
+   }
+  }
+ }
+}
